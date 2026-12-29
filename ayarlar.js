@@ -1,14 +1,17 @@
 // Arı Çarşı örneğinin değişebilecek her şeyi burada.
-// Anket yanıtları gelince yalnızca bu dosyayı düzenlemek yeterli.
+// Yeni bir karar gelince yalnızca bu dosyayı düzenlemek yeterli.
 const AYAR = {
-  uygulama: 'Arı Çarşı',          // geçici ad
+  uygulama: 'Arı Çarşı',
   firma: 'Arı Mobilya',
-  puan: 'Bal',                    // öneri, onaylanmadı
-  kulup: 'Kazananlar Kulübü',     // öneri, onaylanmadı
+  puan: 'Arı Puan',               // firmanın seçimi
+  puanBirim: 'puan',              // tutarların yanında: 500 puan
+  kulup: 'Kazananlar Kulübü',     // tam adı onay bekliyor
 
-  // Onaylı başlangıç oranları (sonra değişebilir)
-  alisverisOrani: 0.03,
-  enFazlaKullanim: 0.20,          // sepetin en fazla bu kadarı puanla ödenir
+  // Onay bekleyen konular. Onaylanınca listeden silinir, ekrandaki "Onay bekliyor" etiketi kalkar.
+  bekleyenler: ['kulup', 'tavsiyePuani', 'tavsiyeYontemi', 'seviyeKosullari', 'hediyeler'],
+
+  alisverisOrani: 0.02,
+  enFazlaKullanim: 1,             // 1: puanla ödemede üst sınır yok
   hosGeldin: 500,
   hosGeldinAltSinir: 10000,       // hoş geldin puanı bu tutardan itibaren geçerli
   gecmisSiparis: 500,
@@ -22,15 +25,19 @@ const AYAR = {
   hediyeTavsiyeSayisi: 3,
   gecerlilikAy: 24,
 
-  // Kart seviyeleri: öneri. Sıra düşükten yükseğe.
+  // Kart adları firmanın seçimi; koşullar ve hakların dağılımı öneri. Sıra düşükten yükseğe.
   seviyeler: [
-    { ad: 'Bronz', tavsiye: null, harcama: 1,      renk: ['#e0ac80', '#a36a3f'], yazi: '#231004',
+    { ad: 'Silver',   tavsiye: null, harcama: 1,      renk: ['#f1f4f9', '#9fabc0'], yazi: '#0d1730',
       ayricalik: ['Puan kazanma', 'Tavsiye ödülleri'] },
-    { ad: 'Gümüş', tavsiye: 1,    harcama: 150000, renk: ['#f1f4f9', '#9fabc0'], yazi: '#0d1730',
-      ayricalik: ['Öncelikli teslimat', 'Yıl dönümünde kırlent veya bakım seti'] },
-    { ad: 'Altın', tavsiye: 3,    harcama: 300000, renk: ['#ffe08a', '#d49a12'], yazi: '#2b1d05',
-      ayricalik: ['İç mimar danışmanlığı', 'Yılda bir mobilya bakımı', 'Yeni koleksiyona erken erişim'] }
+    { ad: 'Gold',     tavsiye: 1,    harcama: 200000, renk: ['#ffe08a', '#d49a12'], yazi: '#2b1d05',
+      ayricalik: ['Yıl dönümü hediyesi'] },
+    { ad: 'Platinum', tavsiye: 3,    harcama: 400000, renk: ['#5d6a85', '#1c2438'], yazi: '#ffffff',
+      ayricalik: ['Yeni koleksiyonu önce görme', 'Ücretsiz iç mimar danışmanlığı'] },
+    { ad: 'Diamond',  tavsiye: 5,    harcama: 750000, renk: ['#d9f6ff', '#57b4ee'], yazi: '#04203f',
+      ayricalik: ['Ek indirim', 'Adınıza basılı kart'] }
   ],
+
+  hediyeler: ['u18', 'u20', 'u19', 'u13'],   // puan karşılığı ürün örnekleri (urunler.js)
 
   // Yeni mağaza veya bayi açılınca listeye eklenir.
   magazalar: [
@@ -39,7 +46,7 @@ const AYAR = {
   ],
 
   // Anlaşmalı mağazaları firma bildirecek. Ad yazılmadı, yalnızca türler var.
-  ortakTurleri: ['Beyaz eşya', 'Halı ve perde', 'Ev tekstili', 'Düğün salonu', 'Fotoğrafçı', 'Kafe'],
+  ortakTurleri: ['Beyaz eşya ve elektronik', 'Halı ve perde', 'Ev tekstili ve züccaciye', 'Porselen'],
 
   // Örnekte anlatılan üye gerçek değil.
   ornekUye: {
@@ -49,7 +56,7 @@ const AYAR = {
       { ad: 'Mehmet ilk alışverişini yaptı', tarih: '6 Ara 2026', n: 2000 },
       { ad: 'Mehmet üye oldu', tarih: '18 Eki 2026', n: 100 },
       { ad: 'Mağaza ziyareti', tarih: '3 Eki 2026', n: 50 },
-      { ad: '96.500 TL alışveriş', tarih: '12 Eyl 2026', n: 2895 },
+      { ad: '96.500 TL alışveriş', tarih: '12 Eyl 2026', n: 1930 },
       { ad: 'Alışverişte kullanıldı', tarih: '12 Eyl 2026', n: -500 },
       { ad: 'Hoş geldin hediyesi', tarih: '5 Eyl 2026', n: 500 }
     ],

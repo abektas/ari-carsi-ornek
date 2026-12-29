@@ -1,5 +1,5 @@
 // Örnekte görünen ürünler. Ad, fiyat ve içerik arimobilya.com.tr (29.12.2026) listesinden.
-// Fotoğraflar da siteden; yayından önce firmanın yazılı kullanım izni alınmalı.
+// Fotoğraflar da siteden.
 const URUNLER = [
   {"id": "u3", "ad": "Alanya", "kat": "Köşe Koltuk", "bolum": "Oturma Odası", "fiyat": 83850, "icerik": [], "renk": "Keten", "olcu": null, "foto": ["foto/u3-1.jpg", "foto/u3-2.jpg", "foto/u3-3.jpg"]},
   {"id": "u10", "ad": "Baltimore", "kat": "Yemek Masası Takımı", "bolum": "Yemek Odası", "fiyat": 74095, "icerik": ["1 x Masa (Meşe)", "4 x Sandalye"], "renk": "Meşe, Ceviz, Beyaz", "olcu": null, "foto": ["foto/u10-1.jpg", "foto/u10-2.jpg", "foto/u10-3.jpg"]},
