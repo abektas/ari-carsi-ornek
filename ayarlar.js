@@ -24,9 +24,9 @@ const AYAR = {
 
   // Kart seviyeleri: öneri. Sıra düşükten yükseğe.
   seviyeler: [
-    { ad: 'Bronz', tavsiye: null, harcama: 1,      renk: ['#d49a6a', '#8f5228'], yazi: '#2a1408',
+    { ad: 'Bronz', tavsiye: null, harcama: 1,      renk: ['#e0ac80', '#a36a3f'], yazi: '#231004',
       ayricalik: ['Puan kazanma', 'Tavsiye ödülleri'] },
-    { ad: 'Gümüş', tavsiye: 1,    harcama: 150000, renk: ['#eef1f2', '#a3adb2'], yazi: '#1c2326',
+    { ad: 'Gümüş', tavsiye: 1,    harcama: 150000, renk: ['#f1f4f9', '#9fabc0'], yazi: '#0d1730',
       ayricalik: ['Öncelikli teslimat', 'Yıl dönümünde kırlent veya bakım seti'] },
     { ad: 'Altın', tavsiye: 3,    harcama: 300000, renk: ['#ffe08a', '#d49a12'], yazi: '#2b1d05',
       ayricalik: ['İç mimar danışmanlığı', 'Yılda bir mobilya bakımı', 'Yeni koleksiyona erken erişim'] }
@@ -34,7 +34,8 @@ const AYAR = {
 
   // Yeni mağaza veya bayi açılınca listeye eklenir.
   magazalar: [
-    { ad: 'İnegöl mağazası', adres: 'Ertuğrulgazi Cd. No:30/32, İnegöl/Bursa', telefon: '444 70 49', saat: 'Pazartesi-cumartesi 09.00-19.00' }
+    { ad: 'İnegöl mağazası', adres: 'Ertuğrulgazi Cd. No:30/32, İnegöl/Bursa', telefon: '444 70 49', saat: 'Pazartesi-cumartesi 09.00-19.00', foto: 'foto/magaza.jpg' }
+    // İsteğe bağlı: harita: 'Google Haritalar araması'. Yazılmazsa firma adı ve adres aranır.
   ],
 
   // Anlaşmalı mağazaları firma bildirecek. Ad yazılmadı, yalnızca türler var.
