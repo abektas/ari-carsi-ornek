@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Arı Çarşı ikinci anket</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1206);--ink:light-dark(#2e1a05,#fff3da);--mute:light-dark(#6d5538,#cdb48d);--hon:#ffc42e;--line:light-dark(#dccbb0,#59422a);--pick:light-dark(#fff0c4,#4a3208);--act:light-dark(#8a3b00,#ffc42e);--on:light-dark(#fff,#2e1a05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hon);color:#2e1a05;overflow:hidden;position:relative}
+.in{max-width:640px;margin:auto;padding:22px 20px}
+header .in{position:relative;padding-right:120px}
+header svg{position:absolute;right:-14px;top:-8px;height:calc(100% + 26px);width:130px}
+h1,h2{font-family:"Baloo 2",Figtree,sans-serif;line-height:1.08;margin:0}
+h1{font-size:34px}h2{font-size:28px;margin-bottom:4px}
+p{margin:6px 0}
+.bar{display:flex;gap:5px;margin-top:14px}.bar i{flex:1;height:7px;border-radius:4px;background:#2e1a0533}.bar i.on{background:#2e1a05}
+fieldset{border:0;padding:0;margin:28px 0 0}legend{font-weight:600;font-size:18px;padding:0;line-height:1.35}
+.h{color:var(--mute);font-size:15px;margin:2px 0 0}
+.o{display:grid;gap:8px;margin-top:10px}
+.o label{display:flex;gap:11px;align-items:center;min-height:48px;padding:9px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.o label:has(:checked){background:var(--pick);border-color:var(--act)}
+.o input{width:21px;height:21px;flex:none;margin:0;accent-color:var(--act)}
+textarea{width:100%;margin-top:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:inherit;font:inherit;resize:vertical}
+nav,.end{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 24px}
+button,.wa{flex:1 1 130px;min-height:52px;border-radius:12px;border:1.5px solid var(--act);background:transparent;color:var(--act);font:600 17px/1.2 Figtree,sans-serif;cursor:pointer;display:grid;place-items:center;text-decoration:none;padding:8px 14px}
+.main{background:var(--act);color:var(--on)}
+.end .wa{flex-basis:100%}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+</style></head><body>
+<header><svg viewBox="0 0 130 150" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g fill="#f29b05"><path d="M65 4l30 17v35L65 73 35 56V21z"/><path d="M99 63l30 17v35l-30 17-30-17V80z" fill="#ffdf7e"/><path d="M31 63l30 17v35l-30 17L1 115V80z" fill="#e07f00"/></g><g><ellipse cx="59" cy="26" rx="13" ry="8" fill="#fff" transform="rotate(35 59 26)"/><ellipse cx="74" cy="24" rx="13" ry="8" fill="#fff" transform="rotate(-35 74 24)"/><ellipse cx="66" cy="42" rx="18" ry="12" fill="#ffc42e"/><path d="M60 31v22M69 30v24" stroke="#2e1a05" stroke-width="5"/><circle cx="84" cy="40" r="7" fill="#2e1a05"/></g></svg>
+<div class="in"><h1>Arı Çarşı ikinci anket</h1><p id="where"></p><div class="bar" id="bar"></div></div></header>
+<main class="in" id="main"><noscript>Anketin açılması için tarayıcıda JavaScript açık olmalı.</noscript></main>
+<script>{
+// Yanıtların kaydolacağı yer. Boşken anket yalnızca WhatsApp ile gönderilir.
+// tur: 'web3forms' (anahtar: herkese açık form anahtarı) veya 'google' (adres: Apps Script web uygulaması)
+const KAYIT={tur:'google',anahtar:'',adres:'https://script.google.com/macros/s/AKfycbz0CsOJNscQbZFVapQNgItW3XzdAT1fuzMUb8lUbWjZ7VMtr9VzmY1nQlAT8EU6KzI/exec'};
+const B='Bilmiyorum';
+const Y='Başka bir yanıtınız veya eklemek istediğiniz bir şey varsa yazın';
+const S=[
+['Karar ve puan','WhatsApp görüşmemizden sonra netleşmesi gereken 11 konu kaldı. Bilmediğiniz soruyu boş geçebilirsiniz.',[
+ ['ad','Adınız ve göreviniz',0,[],'Ad soyad, görev'],
+ ['q1a','1. Firmanızdan ilk anketi dolduracak başka biri var mı?',1,['Hayır, anketler bitti','Evet, dolduracak kişiler var',B],'Varsa kimler'],
+ ['q1b','Firmanızdan gelen yanıtlar birbirinden farklı olursa kimin kararı geçerli olsun?',1,['Benim kararım','Birlikte karar verip bildiririz',B],'Başka biriyse adı ve görevi'],
+ ['q2','2. Müşterinin kendi alışverişinden kazandığı %1 puan her kart seviyesinde aynı mı olsun?',1,['Evet, her seviyede %1','Hayır, seviye yükseldikçe artsın',B],'Artacaksa oranlar: Silver %..., Gold %..., Platinum %..., Diamond %...']]],
+['%5 indirim','Uygulamayı kullanan müşteriye verilecek indirimle ilgili.',[
+ ['q3a','3. %5 indirim hangi alışverişlerde geçerli olsun?',1,['Yalnızca ilk alışverişte','Her alışverişte',B],Y],
+ ['q3b','Müşteri %5 indirim aldığı alışverişte puanını da kullanabilsin mi?',1,['Evet, ikisi birlikte kullanılabilsin','Hayır, birini seçsin',B],Y],
+ ['q4','4. Müşteri %5 indirimi almak için ne yapsın?',1,['Üye olup kasada uygulamadaki kodunu göstersin (önerimiz)','Uygulamayı indirmesi yeterli olsun',B],Y,'Uygulama mağazalarının kuralları açısından ilk seçenek daha güvenli.']]],
+['Kart seviyeleri','Müşteri Silver, Gold, Platinum ve Diamond arasında ciroya göre yükselecek.',[
+ ['q5a','5. Seviye için hangi ciro sayılsın?',1,['Yalnızca müşterinin kendi alışverişi','Yalnızca tavsiye ettiği kişilerin alışverişi','İkisinin toplamı',B],Y],
+ ['q5b','Bu ciro hangi süre içinde hesaplansın?',1,['Son 12 ay','Son 24 ay','Süre sınırı olmasın, üyeliğin başından beri',B],Y],
+ ['q6','6. Örnek uygulamada Gold için 200.000 TL, Platinum için 400.000 TL, Diamond için 750.000 TL yazıyor. Bu tutarlar kalsın mı?',1,['Evet, bu tutarlar kalsın','Hayır, tutarlar değişsin',B],'Değişecekse: Gold ... TL, Platinum ... TL, Diamond ... TL']]],
+['Tavsiye ve hediye','',[
+ ['q7','7. Tavsiye eden müşteri, arkadaşının hangi alışverişlerinden puan alsın?',1,['Yalnızca ilk alışverişinden','Her alışverişinden',B],Y],
+ ['q8a','8. Diamond üyelere 5.000 TL değerinde hediye verilmesi kesin mi?',1,['Evet, kesin','Henüz kesin değil','Hediye verilmesin',B],Y],
+ ['q8b','Hediye verilirse nasıl verilsin?',1,['Her Diamond üyeye yılda bir kez','Her Diamond üyeye yalnızca bir kez','Seçeceğimiz bazı Diamond üyelere',B],Y]]],
+['Arı Çarşı ve diğer markalar','Son bölüm.',[
+ ['q9a','9. Anlaşmalı markaların ürünleri nasıl satılsın?',1,['İlk sürümden itibaren uygulamadan','Uygulamadan, ama sonraki sürümde','Yalnızca kendi mağazalarımızda, uygulamadan satılmasın',B],Y],
+ ['q9b','Bu ürünler uygulamadan satılırsa faturayı kim kessin?',1,['Arı Mobilya','Ürünün markası',B],Y],
+ ['q9c','Teslimatı kim yapsın?',1,['Arı Mobilya','Ürünün markası',B],Y],
+ ['q10','10. "Arı Çarşı" hangisinin adı olsun?',1,['Uygulamanın adı','Yalnızca diğer markaların satıldığı sekmenin adı','İkisinin de adı',B],'Uygulamanın adı başka olacaksa yazın'],
+ ['q11','11. Müşteri biriken puanını nakit paraya çevirebilsin mi?',1,['Hayır, yalnızca alışverişte kullansın (önerimiz)','Evet, nakit alabilsin',B],Y,'Yasal risk nedeniyle nakde çevirme şu an planda yok.']]]
+];
+const K='ari-carsi-anket-netlestirme-1',$=i=>document.getElementById(i),hot=window.claude?.hot;
+let st={i:0,a:{}};
+const good=d=>d&&typeof d==='object'&&d.a&&typeof d.a==='object'&&d.i>=0&&d.i<=S.length;
+const get=id=>st.a[id]||(st.a[id]={s:[],t:''});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const text=()=>{let o='Arı Çarşı firma anketi 2: netleştirme soruları\n';for(const [t,,qs] of S){o+='\n*'+t+'*\n';for(const [id,q] of qs){const a=get(id);o+=q+'\n→ '+([...a.s,a.t.trim()].filter(Boolean).join('; ')||'Yanıtlanmadı')+'\n'}}return o};
+async function kaydet(tx){
+ const web=KAYIT.tur==='web3forms',c=new AbortController(),z=setTimeout(()=>c.abort(),20000);
+ try{
+  const r=await fetch(web?'https://api.web3forms.com/submit':KAYIT.adres,{method:'POST',signal:c.signal,headers:{'Content-Type':web?'application/json':'text/plain'},body:JSON.stringify(web?{access_key:KAYIT.anahtar,subject:'Arı Çarşı ikinci anket yanıtı',from_name:'Arı Çarşı anketi',message:tx}:{yanit:tx})});
+  return r.ok&&(await r.json()).success===true;
+ }catch{return false}finally{clearTimeout(z)}
+}
+function draw(top){
+ const n=S.length,end=st.i===n;
+ $('where').textContent=end?'Yanıtlar hazır, göndermeniz kaldı':'Bölüm '+(st.i+1)+' / '+n+'. Çoğu soru dokunarak yanıtlanır.';
+ $('bar').innerHTML=S.map((_,k)=>`<i class="${k<=st.i?'on':''}"></i>`).join('');
+ if(end){
+  const tx=text(),miss=S.flatMap(s=>s[2]).filter(([id])=>{const a=get(id);return !a.s.length&&!a.t.trim()}).length;
+  $('main').innerHTML=`<h2 tabindex="-1" id="head">Yanıtlarınızı gönderin</h2><p>Düğme WhatsApp'ı açar. Bu anketi size gönderen kişiyi seçip mesajı gönderin.</p>${miss?`<p class="h">${miss} soru yanıtsız. İsterseniz geri dönüp tamamlayabilirsiniz.</p>`:''}<div class="end"><a class="wa main" id="wa" target="_blank" rel="noopener">WhatsApp ile gönder</a><button id="copy">Yanıtları kopyala</button><button id="back">Geri dön</button></div><p class="h" id="msg" role="status">WhatsApp açılmazsa yanıtları kopyalayıp mesaj olarak yapıştırın.</p><label for="out"><b>Gönderilecek metin</b></label><textarea id="out" rows="14" readonly></textarea>`;
+  $('out').value=tx;$('wa').href='https://wa.me/?text='+encodeURIComponent(tx);
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(tx);$('msg').textContent='Kopyalandı. WhatsApp mesajına yapıştırıp gönderin.'}catch{$('out').focus();$('out').select();$('msg').textContent='Metin seçildi. Basılı tutup Kopyala deyin.'}};
+  $('back').onclick=()=>go(-1);
+  if(KAYIT.tur){
+   const p=$('main').querySelector('h2+p'),w=$('wa'),b=document.createElement('button');
+   p.textContent='Düğmeye bastığınızda yanıtlarınız bize ulaşır.';b.id='send';b.className='wa main';b.textContent='Yanıtları gönder';
+   w.hidden=true;w.before(b);$('msg').textContent='';
+   b.onclick=async()=>{
+    b.disabled=true;b.textContent='Gönderiliyor...';
+    if(await kaydet(tx)){$('head').textContent='Teşekkürler, yanıtlarınız kaydedildi';p.textContent='Bu sayfayı kapatabilirsiniz.';$('where').textContent='Anket tamamlandı';b.hidden=true;$('msg').textContent='Bir yanıtı değiştirmek isterseniz geri dönüp yeniden gönderebilirsiniz.'}
+    else{b.disabled=false;b.textContent='Yeniden dene';w.hidden=false;$('msg').textContent='Yanıtlar kaydedilemedi, ama kaybolmadı. Yeniden deneyin veya WhatsApp ile gönderin.'}
+    $('msg').scrollIntoView({block:'nearest'});
+   };
+  }
+ }else{
+  const [t,d,qs]=S[st.i];
+  $('main').innerHTML=`<h2 tabindex="-1" id="head">${t}</h2>${d?`<p>${d}</p>`:''}`+qs.map(([id,q,m,os,ph,h])=>{const a=get(id);return `<fieldset><legend>${q}</legend>${h?`<p class="h">${h}</p>`:''}${m===2?'<p class="h">Birden fazla seçebilirsiniz.</p>':''}${os.length?`<div class="o">${os.map((o,k)=>`<label><input type="${m===2?'checkbox':'radio'}" name="${id}" id="${id}-${k}" value="${esc(o)}" ${a.s.includes(o)?'checked':''}>${o}</label>`).join('')}</div>`:''}${ph?`<textarea id="t-${id}" data-t="${id}" rows="2" maxlength="400" placeholder="${ph}" aria-label="${esc(q)}">${esc(a.t)}</textarea>`:''}</fieldset>`}).join('')+`<nav>${st.i?'<button id="prev">Geri</button>':''}<button id="next" class="main">${st.i===n-1?'Yanıtları gözden geçir':'Devam'}</button></nav><p class="h">Yanıtlar siz gönderene kadar yalnızca bu telefonda kalır.</p>`;
+  $('next').onclick=()=>go(1);if($('prev'))$('prev').onclick=()=>go(-1);
+ }
+ if(top){scrollTo(0,0);$('head').focus({preventScroll:true})}
+}
+function go(d){st.i=Math.max(0,Math.min(S.length,st.i+d));save();draw(true)}
+$('main').addEventListener('input',e=>{const x=e.target;if(x.dataset.t)get(x.dataset.t).t=x.value;else if(x.name)get(x.name).s=[...document.getElementsByName(x.name)].filter(y=>y.checked).map(y=>y.value);save()});
+hot?.snapshot?.(()=>st);
+const start=d=>{if(good(d))st=d;else try{const l=JSON.parse(localStorage.getItem(K));if(good(l))st=l}catch{}draw()};
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}</script></body></html>
